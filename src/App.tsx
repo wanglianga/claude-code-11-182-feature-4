@@ -1,10 +1,19 @@
 import { useState } from 'react';
-import { LangProvider, SessionProvider, StoreProvider, useSession, useLang } from './state/store';
+import {
+  LangProvider,
+  SessionProvider,
+  StoreProvider,
+  CleansingProvider,
+  useSession,
+  useLang,
+  useCleansing,
+} from './state/store';
 import Header from './components/Header';
 import LoginPage from './pages/LoginPage';
 import CustomerPage from './pages/CustomerPage';
 import StaffPage from './pages/StaffPage';
 import DispatcherPage from './pages/DispatcherPage';
+import { CleansingGate, StaleScreen } from './components/CleansingFlow';
 
 function FooterNote() {
   const { t } = useLang();
@@ -17,7 +26,30 @@ function FooterNote() {
 
 function Shell() {
   const { session } = useSession();
+  const { status, stale } = useCleansing();
   const [authView, setAuthView] = useState<'customer' | 'login'>('customer');
+
+  // 旧页面经 bfcache/缓存恢复且顾客纪元已变：永久封存，仅允许重载
+  if (stale) {
+    return (
+      <div className="app-shell">
+        <Header onStaffEntry={() => setAuthView('login')} />
+        <StaleScreen />
+        <FooterNote />
+      </div>
+    );
+  }
+
+  // 清理中/待启用：所有冷开新页面与发起页都停在启用门（帮助页 help.html 不受影响）
+  if (status) {
+    return (
+      <div className="app-shell">
+        <Header onStaffEntry={() => setAuthView('login')} />
+        <CleansingGate status={status} />
+        <FooterNote />
+      </div>
+    );
+  }
 
   let page: React.ReactNode;
   if (session?.role === 'staff') {
@@ -42,11 +74,13 @@ function Shell() {
 export default function App() {
   return (
     <LangProvider>
-      <SessionProvider>
-        <StoreProvider>
-          <Shell />
-        </StoreProvider>
-      </SessionProvider>
+      <CleansingProvider>
+        <SessionProvider>
+          <StoreProvider>
+            <Shell />
+          </StoreProvider>
+        </SessionProvider>
+      </CleansingProvider>
     </LangProvider>
   );
 }

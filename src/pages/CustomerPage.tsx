@@ -3,9 +3,13 @@ import type { EntryMode, Receipt, Vehicle, VehicleFieldKey } from '../types';
 import { useLang, useStore, nextReceiptId } from '../state/store';
 import { VEHICLES, STATION, moneyForLang } from '../data/seed';
 import { audit } from '../lib/audit';
+import { getSettings, updateSettings } from '../lib/cleansing';
+import { loadGuestProfile, saveGuestProfile } from '../data/guest';
 import { initArabicSession, initChineseSession, ensureDetailFontReady } from '../lib/fonts';
 import { type StringKey } from '../i18n/strings';
 import ReceiptSheet from '../components/ReceiptSheet';
+import SettingsPanel from '../components/SettingsPanel';
+import GuestSpace from '../components/GuestSpace';
 
 type TFunc = (key: StringKey, vars?: Record<string, string | number>) => string;
 
@@ -97,17 +101,28 @@ export default function CustomerPage({ onOpenStaff }: { onOpenStaff: () => void 
   const { lang, t } = useLang();
   const { receipts, addReceipt } = useStore();
 
-  const [checkedMap, setCheckedMap] = useState<CheckMap>({});
-  const [mode, setMode] = useState<EntryMode>('fallback');
+  const [checkedMap, setCheckedMap] = useState<CheckMap>(() => loadGuestProfile().checks);
+  // 默认办理入口来自五项基础设置；在此切换会写回设置并在换客后保留
+  const [mode, setModeState] = useState<EntryMode>(() => getSettings().entryMode);
   const [stage, setStage] = useState<'check' | 'receipt'>('check');
   const [current, setCurrent] = useState<Receipt | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [waiting, setWaiting] = useState(false);
-  const [customerName, setCustomerName] = useState('');
-  const [customerPhone, setCustomerPhone] = useState('');
+  const [customerName, setCustomerName] = useState(() => loadGuestProfile().name);
+  const [customerPhone, setCustomerPhone] = useState(() => loadGuestProfile().phone);
   const [, setAuditTick] = useState(0);
   const orderRef = useRef(0);
   const busyRef = useRef(false);
+
+  const setMode = (m: EntryMode) => {
+    setModeState(m);
+    updateSettings({ entryMode: m });
+  };
+
+  // 顾客资料/草稿实时落盘到顾客存储键（换客清理白名单之外，会被整体清除）
+  useEffect(() => {
+    saveGuestProfile({ name: customerName, phone: customerPhone, checks: checkedMap });
+  }, [customerName, customerPhone, checkedMap]);
 
   // 审计订阅：字体阶段/资源到达时刷新阶段提示与回执审计表
   useEffect(() => audit.subscribe(() => setAuditTick((v) => v + 1)), []);
@@ -337,6 +352,16 @@ export default function CustomerPage({ onOpenStaff }: { onOpenStaff: () => void 
           </div>
           <p className="audit-hint">{t('font.resourceHint')}</p>
         </section>
+
+        {/* 五项已批准基础设置：换客清理后保留 */}
+        <div style={{ margin: '14px 16px 0' }}>
+          <SettingsPanel />
+        </div>
+
+        {/* 上一位顾客的收藏说明 / 旧任务演示（存在时显示，清理后消失） */}
+        <div style={{ margin: '14px 16px 0' }}>
+          <GuestSpace />
+        </div>
 
         {/* 站员入口在移动端也提供一个次级入口（顶栏已有，这里方便顾客转交前查看流程） */}
         <div style={{ margin: '14px 16px 0', textAlign: 'center' }}>

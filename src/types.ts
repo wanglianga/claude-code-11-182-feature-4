@@ -4,6 +4,64 @@ export type Role = 'customer' | 'staff' | 'dispatcher';
 
 export type AccountRole = 'staff' | 'dispatcher';
 
+/**
+ * 换客时必须保留的五项已批准基础设置（车机级，不随顾客清理）：
+ * 1. 界面语言 lang；2. 办理入口 entryMode；3. 操作提示音 soundCue；
+ * 4. 减弱动态效果 reduceMotion；5. 高对比显示 highContrast。
+ */
+export interface BaseSettings {
+  lang: Lang;
+  entryMode: EntryMode;
+  soundCue: boolean;
+  reduceMotion: boolean;
+  highContrast: boolean;
+}
+
+/** 顾客资料（仅属于当前顾客，换客时清除）。 */
+export interface GuestProfile {
+  name: string;
+  phone: string;
+  /** 核对页草稿（已勾选的核对项），换客时清除。 */
+  checks: Record<string, { order: number; atMs: number }>;
+}
+
+/** 收藏说明：可与站点帮助页条目同名，但携带顾客个人备注。 */
+export interface FavoriteItem {
+  id: string;
+  title: string;
+  note: string;
+  createdAtMs: number;
+}
+
+/** 旧任务：含本地语音提示（WebAudio 合成，无外部资源），换客时必须停止并清除。 */
+export interface GuestTask {
+  id: string;
+  title: string;
+  transcript: string;
+  /** 本地提示音频率（Hz），点击播放时用 AudioContext 合成，不产生任何网络请求。 */
+  toneHz: number;
+  createdAtMs: number;
+}
+
+export type CleansingStep = {
+  key: string;
+  ok: boolean;
+  atMs: number;
+};
+
+/** 清理流程状态：写入 localStorage，供冷开的新页面在 React 挂载前读取。 */
+export interface CleansingStatus {
+  phase: 'cleansing' | 'ready';
+  /** 清理开始即递增的顾客纪元；旧页面恢复后据此识别会话已失效。 */
+  generation: number;
+  startedAtMs: number;
+  readyAtMs: number | null;
+  durationMs: number | null;
+  steps: CleansingStep[];
+  /** 被清除的存储键与缓存，仅记录键名/数量，不含任何顾客内容。 */
+  purged: { localStorageKeys: string[]; sessionStorageKeys: string[]; cacheNames: string[] };
+}
+
 export interface Account {
   username: string;
   password: string;

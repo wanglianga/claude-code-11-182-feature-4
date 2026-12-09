@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f5132" />
+    <title>站点帮助中心 · مركز مساعدة المحطة</title>
+    <style>
+      :root {
+        --green-800: #0f5132;
+        --green-50: #f0f8f4;
+        --ink-900: #16201b;
+        --ink-500: #5d6f66;
+        --line: #dce5df;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif;
+        background: #eef2f0;
+        color: var(--ink-900);
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      header.site {
+        background: var(--green-800);
+        color: #fff;
+        padding: 18px 16px;
+      }
+      header.site h1 { margin: 0 0 4px; font-size: 20px; }
+      header.site p { margin: 0; opacity: 0.85; font-size: 13px; }
+      main { max-width: 760px; margin: 0 auto; padding: 16px 16px 48px; }
+      .card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 16px;
+        margin-bottom: 14px;
+      }
+      h2 { font-size: 17px; margin: 0 0 10px; }
+      h3 { font-size: 15.5px; margin: 14px 0 6px; }
+      p { margin: 6px 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+      caption { text-align: start; font-weight: 700; margin-bottom: 8px; }
+      th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: start; }
+      th { background: var(--green-50); }
+      nav.toc ul { margin: 6px 0; padding-inline-start: 20px; }
+      a { color: var(--green-800); }
+      .same-name {
+        display: inline-block;
+        margin-inline-start: 6px;
+        font-size: 12px;
+        background: #fffaeb;
+        color: #b54708;
+        border: 1px solid #f4d9a0;
+        border-radius: 999px;
+        padding: 1px 8px;
+      }
+      .ar {
+        direction: rtl;
+        text-align: right;
+        font-family: 'Noto Sans Arabic', 'Geeza Pro', 'Tahoma', sans-serif;
+      }
+      .muted { color: var(--ink-500); font-size: 13px; }
+      .back-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+      .back-row a {
+        display: inline-block;
+        background: var(--green-800);
+        color: #fff;
+        text-decoration: none;
+        border-radius: 10px;
+        padding: 10px 16px;
+        min-height: 44px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site">
+      <h1 data-testid="help-page">站点帮助中心</h1>
+      <p>مركز مساعدة المحطة · 公共帮助条目对所有顾客与站员开放，换客清理不会删除本页</p>
+    </header>
+
+    <main>
+      <div class="back-row">
+        <a data-testid="help-back-home" href="./">← 返回顾客核对工作台</a>
+        <a data-testid="help-anchor-link" href="#article-1">跳转到同名条目「还车验车快捷指引」</a>
+      </div>
+
+      <nav class="card toc" aria-label="帮助条目目录" data-testid="help-toc">
+        <h2>本页目录（站内锚点链接）</h2>
+        <ul>
+          <li><a href="#article-1">还车验车快捷指引</a></li>
+          <li><a href="#article-2">钥匙柜使用说明</a></li>
+          <li><a href="#article-3">押金与使用费速查</a></li>
+          <li><a href="#article-cleansing">换客清理说明</a></li>
+        </ul>
+      </nav>
+
+      <section class="card">
+        <table data-testid="help-table">
+          <caption data-testid="help-table-caption">常用帮助条目一览</caption>
+          <thead>
+            <tr>
+              <th scope="col">条目标题</th>
+              <th scope="col">适用环节</th>
+              <th scope="col">更新日期</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-testid="help-row-return">
+              <td><a href="#article-1">还车验车快捷指引</a><span class="same-name" data-testid="help-samename-return">★ 与顾客收藏同名</span></td>
+              <td>还车 / 验车</td>
+              <td class="muted">2026-11-20</td>
+            </tr>
+            <tr data-testid="help-row-cabinet">
+              <td><a href="#article-2">钥匙柜使用说明</a><span class="same-name" data-testid="help-samename-cabinet">★ 与顾客收藏同名</span></td>
+              <td>取车 / 交钥匙</td>
+              <td class="muted">2026-11-18</td>
+            </tr>
+            <tr data-testid="help-row-deposit">
+              <td><a href="#article-3">押金与使用费速查</a><span class="same-name" data-testid="help-samename-deposit">★ 与顾客收藏同名</span></td>
+              <td>核对 / 结算</td>
+              <td class="muted">2026-12-02</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card" id="article-1" data-testid="help-article-return">
+        <h2>还车验车快捷指引 <span class="same-name">★ 同名条目</span></h2>
+        <p>正式指引：还车时请依次核对车身外观、轮胎气压、电量/燃油、内饰整洁与灯光刹车五项；如有异常请先拍照再交站员登记，避免与下一位顾客的责任混淆。</p>
+        <p>本条目为站点公共内容。顾客可以在车机上收藏同名条目并追加私人备注；换客清理后，顾客的私人收藏与备注会被彻底清除，而本帮助条目始终保留、随时可打开。</p>
+        <p class="ar">إرشاد رسمي: عند الإرجاع راجع خمسة بنود بالتتابع: الهيكل، وضغط الإطارات، والشحن/الوقود، ونظافة المقصورة، والأضواء والفرامل.</p>
+      </section>
+
+      <section class="card" id="article-2" data-testid="help-article-cabinet">
+        <h2>钥匙柜使用说明 <span class="same-name">★ 同名条目</span></h2>
+        <p>钥匙柜按柜号编号（例如 L-07-12、L-12-08）。取钥匙前请核对纸质确认单或电子回执上的柜号，确认编号一致后再开柜；备用钥匙需站员工号授权领取，顾客无法自行打开。</p>
+        <p>交车时请将钥匙放回原柜并确认柜门关闭，站员会在工作台登记钥匙标签与交付状态。</p>
+      </section>
+
+      <section class="card" id="article-3" data-testid="help-article-deposit">
+        <h2>押金与使用费速查 <span class="same-name">★ 同名条目</span></h2>
+        <p>押金在还车验车无异常后按原支付渠道退回；使用费按实际使用分钟数结算。请在签字前核对回执表格中的押金合计、使用费合计与应收合计，金额一致方可确认。</p>
+        <ul>
+          <li>星航纯电轿车 A：押金 ¥500.00，柜号 L-07-12</li>
+          <li>海湾混动 SUV B：押金 ¥800.00，柜号 L-12-08</li>
+        </ul>
+      </section>
+
+      <section class="card" id="article-cleansing" data-testid="help-article-cleansing">
+        <h2>换客清理说明</h2>
+        <p>站员在车机上发起换客清理后，系统保留五项已批准基础设置（界面语言、默认办理入口、操作提示音、减弱动态效果、高对比显示），并清除上一位顾客的资料、收藏说明、旧任务（含本地语音提示）、回执数据与登录态。</p>
+        <p>清理期间新打开的页面会停在启用门，清理完成（设计预算 ≤ 1.2 秒）后由站员启用下一位顾客；本帮助页在整个过程中保持可访问。</p>
+      </section>
+
+      <p class="muted" data-testid="help-foot">本页为纯本地静态页面，不加载任何外部资源。</p>
+    </main>
+
+    <script>
+      // 将本页与工作台入口写入本机 Cache API（纯同源本地缓存），
+      // 供换客清理流程验证“缓存被清除、帮助页仍可重新取得”。
+      (function () {
+        if (!('caches' in window)) return;
+        try {
+          caches.open('station-help-v1').then(function (cache) {
+            return cache.addAll(['./help.html', './']);
+          }).catch(function () { /* 离线或重复写入时忽略 */ });
+        } catch (e) { /* 旧浏览器忽略 */ }
+      })();
+    </script>
+  </body>
+</html>

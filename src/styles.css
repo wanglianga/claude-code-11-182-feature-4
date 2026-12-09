@@ -1310,3 +1310,159 @@ html[dir='rtl'] .formal-notice {
   .print-sheet .audit-card { break-inside: avoid; }
   .r-sign { break-inside: avoid; }
 }
+
+/* ============================================================
+   换客清理：基础设置 / 顾客内容 / 清理门与封存屏
+   ============================================================ */
+.settings-card { margin: 0; }
+.settings-grid { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.setting-row:last-child { border-bottom: none; }
+.setting-badge {
+  font-size: 12px;
+  border-radius: 999px;
+  padding: 2px 10px;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+}
+.setting-badge.on { background: var(--ok-bg); color: var(--ok); }
+.setting-badge.off { background: #f2f4f3; color: var(--ink-500); }
+
+.guest-space .subsection-title { font-size: 14.5px; margin: 14px 0 8px; }
+.fav-list, .task-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.fav-item, .task-item {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  background: var(--green-50);
+}
+.task-item { background: var(--warn-bg); }
+.fav-head { display: flex; align-items: center; gap: 6px; font-weight: 700; }
+.same-name-star { color: var(--warn); }
+.fav-note { margin-top: 4px; }
+.task-transcript { margin-top: 4px; }
+
+.cleanse-screen {
+  min-height: 60vh;
+  display: grid;
+  place-items: start center;
+  padding: 24px 16px 40px;
+}
+.cleanse-card {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: center;
+}
+.cleanse-card h1 { font-size: 19px; }
+.cleanse-spinner {
+  width: 46px;
+  height: 46px;
+  margin: 4px auto 0;
+  border-radius: 50%;
+  border: 4px solid var(--line);
+  border-top-color: var(--green-700);
+}
+.cleanse-spinner.is-spinning { animation: cleanse-spin 0.9s linear infinite; }
+@keyframes cleanse-spin { to { transform: rotate(360deg); } }
+.cleanse-steps {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 12px;
+  text-align: start;
+  background: var(--green-50);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cleanse-step { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13.5px; }
+.retained-list {
+  list-style: none;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--green-100);
+  border-radius: var(--radius-sm);
+  text-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.retained-list li { display: flex; justify-content: space-between; gap: 8px; font-size: 13.5px; }
+.retained-value { background: var(--ok-bg); color: var(--ok); border-radius: 6px; padding: 1px 8px; }
+.purged-box { text-align: start; }
+.purged-list {
+  margin: 6px 0 0;
+  padding: 10px 12px;
+  list-style: none;
+  background: var(--danger-bg);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 150px;
+  overflow: auto;
+}
+.duration-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 13.5px;
+}
+.budget-badge { border-radius: 999px; padding: 2px 10px; font-weight: 700; }
+.budget-badge.ok { background: var(--ok-bg); color: var(--ok); }
+.budget-badge.bad { background: var(--danger-bg); color: var(--danger); }
+.stale-icon { font-size: 38px; }
+.help-link { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+
+/* 高对比显示（五项基础设置之一，换客保留） */
+html.high-contrast {
+  --ink-900: #000000;
+  --ink-700: #111111;
+  --ink-500: #1d1d1d;
+  --line: #000000;
+  --line-strong: #000000;
+}
+html.high-contrast body { background: #ffffff; }
+html.high-contrast .card,
+html.high-contrast .vehicle-card,
+html.high-contrast .modal {
+  border: 2px solid #000000;
+}
+html.high-contrast .btn,
+html.high-contrast .cta-btn {
+  border: 2px solid currentColor;
+  font-weight: 800;
+}
+html.high-contrast .muted { color: #1d1d1d; }
+
+/* 减弱动态效果（五项基础设置之一，换客保留） */
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+html.reduce-motion .cleanse-spinner.is-spinning { animation: none; border-top-color: var(--green-700); }
+
+@media (max-width: 420px) {
+  .header-actions .label-text { font-size: 12.5px; }
+  .retained-list li,
+  .cleanse-step { font-size: 12.5px; }
+}

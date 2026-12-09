@@ -1,4 +1,5 @@
-import { useLang, useSession } from '../state/store';
+import { useLang, useSession, useCleansing } from '../state/store';
+import { CleansingEntryButton } from './CleansingFlow';
 
 function CarMark() {
   return (
@@ -18,6 +19,8 @@ function CarMark() {
 export default function Header({ onStaffEntry }: { onStaffEntry: () => void }) {
   const { lang, setLang, t } = useLang();
   const { session, logout } = useSession();
+  const { status } = useCleansing();
+  const helpHref = `${import.meta.env.BASE_URL}help.html`;
 
   return (
     <header className="app-header">
@@ -52,6 +55,14 @@ export default function Header({ onStaffEntry }: { onStaffEntry: () => void }) {
               العربية
             </button>
           </div>
+          <a
+            className="header-link ghost"
+            data-testid="nav-help"
+            href={helpHref}
+            aria-label={t('nav.help')}
+          >
+            <span className="label-text">？{t('nav.help')}</span>
+          </a>
           {session ? (
             <>
               <span className="session-chip" data-testid="session-chip">
@@ -62,19 +73,22 @@ export default function Header({ onStaffEntry }: { onStaffEntry: () => void }) {
               </button>
             </>
           ) : (
-            <button type="button" className="header-link" data-testid="open-staff-login" onClick={onStaffEntry}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path
-                  d="M12 2l8 4v6c0 5-3.4 8.7-8 10-4.6-1.3-8-5-8-10V6l8-4z"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinejoin="round"
-                />
-                <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              <span className="label-text">{t('nav.staffEntry')}</span>
-            </button>
+            !status && (
+              <button type="button" className="header-link" data-testid="open-staff-login" onClick={onStaffEntry}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M12 2l8 4v6c0 5-3.4 8.7-8 10-4.6-1.3-8-5-8-10V6l8-4z"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinejoin="round"
+                  />
+                  <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <span className="label-text">{t('nav.staffEntry')}</span>
+              </button>
+            )
           )}
+          {!status && <CleansingEntryButton />}
         </div>
       </div>
     </header>
